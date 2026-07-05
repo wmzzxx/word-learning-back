@@ -5,12 +5,11 @@ API v1 路由聚合
 
 from fastapi import APIRouter
 
-# 创建各模块的路由器（后续步骤逐步实现）
-# from app.api.v1 import auth, user, word, chat, course, search, upload, analytics
+from app.api.v1 import auth
 
 v1_router = APIRouter()
 
-# ===== 健康检查（立即可用）=====
+# ===== 健康检查 =====
 
 @v1_router.get("/health", tags=["系统"])
 async def health_check():
@@ -25,8 +24,9 @@ async def health_check():
         },
     }
 
-# ===== 子路由注册（后续步骤逐步启用）=====
-# v1_router.include_router(auth.router, prefix="/auth", tags=["认证"])
+# ===== 子路由注册 =====
+v1_router.include_router(auth.router, prefix="/auth", tags=["认证"])
+# 后续步骤逐步启用：
 # v1_router.include_router(user.router, prefix="/users", tags=["用户"])
 # v1_router.include_router(word.router, prefix="/words", tags=["单词"])
 # v1_router.include_router(chat.router, prefix="/chat", tags=["聊天"])
